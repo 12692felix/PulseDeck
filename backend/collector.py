@@ -7,6 +7,8 @@ from collections import deque
 
 import psutil
 
+from backend.history import MinuteRecorder
+
 INTERVAL = 2         # seconds between readings
 HISTORY_SIZE = 150   # 150 x 2 s = 5 minutes
 SYSTEM_DRIVE = os.environ.get("SystemDrive", "C:") + "\\"
@@ -42,6 +44,7 @@ class Collector:
         self._thread = None
         self._last_io = None
         self._last_time = None
+        self._recorder = MinuteRecorder()
 
     def start(self):
         if self._thread and self._thread.is_alive():
@@ -56,6 +59,10 @@ class Collector:
         self._stop.set()
         if self._thread:
             self._thread.join(timeout=INTERVAL + 1)
+        try:
+            self._recorder.flush()  # save the unfinished minute
+        except Exception as error:
+            print(f"History error: {error}")
 
     def history(self):
         with self._lock:
@@ -71,6 +78,10 @@ class Collector:
                 continue
             with self._lock:
                 self._history.append(reading)
+            try:
+                self._recorder.add(reading)
+            except Exception as error:
+                print(f"History error: {error}")
 
     def _read(self):
         memory = psutil.virtual_memory()
