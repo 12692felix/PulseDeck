@@ -1,0 +1,59 @@
+import secrets
+from contextlib import asynccontextmanager
+from pathlib import Path
+
+from fastapi import FastAPI, Header, HTTPException, Response
+from fastapi.staticfiles import StaticFiles
+
+from backend.collector import INTERVAL, Collector
+
+ROOT = Path(__file__).resolve().parent.parent
+FRONTEND_DIR = ROOT / "frontend"
+KEY_FILE = ROOT / "access_key.txt"
+
+
+def load_key():
+    if KEY_FILE.exists():
+        key = KEY_FILE.read_text().strip()
+        if key:
+            return key
+    key = secrets.token_hex(5)  # 10 characters, easy to type
+    KEY_FILE.write_text(key)
+    return key
+
+
+ACCESS_KEY = load_key()
+collector = Collector()
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    collector.start()
+    print(f"\nPulseDeck access key: {ACCESS_KEY}\n")
+    yield
+    collector.stop()
+
+
+app = FastAPI(
+    title="PulseDeck",
+    lifespan=lifespan,
+    docs_url=None,
+    redoc_url=None,
+    openapi_url=None,
+)
+
+
+@app.get("/api/health")
+def health():
+    return {"status": "ok"}
+
+
+@app.get("/api/stats")
+def stats(response: Response, x_access_key: str = Header(default="")):
+    if not secrets.compare_digest(x_access_key.encode(), ACCESS_KEY.encode()):
+        raise HTTPException(status_code=401, detail="Wrong access key")
+    response.headers["Cache-Control"] = "no-store"
+    return {"interval": INTERVAL, "history": collector.history()}
+
+
+app.mount("/", StaticFiles(directory=FRONTEND_DIR, html=True), name="frontend")
