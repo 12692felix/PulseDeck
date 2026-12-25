@@ -65,10 +65,11 @@ function render(history) {
   $("battery-detail").textContent = battery ? batteryText(battery) : "No battery found";
   $("saver-badge").hidden = !battery?.saver;
 
-  setWarning("cpu-value", cpu >= 85);
-  setWarning("memory-value", memory.percent >= 85);
+  setWarning("cpu-value", cpu >= limits.cpu);
+  setWarning("memory-value", memory.percent >= limits.memory);
   setWarning("disk-value", disk.percent >= 90);
-  setWarning("battery-value", Boolean(battery && !battery.plugged && battery.percent <= 20));
+  setWarning("battery-value",
+    Boolean(battery && !battery.plugged && battery.percent <= limits.battery));
 
   updateChart(charts.cpu, history.map((r) => r.cpu));
   updateChart(charts.memory, history.map((r) => r.memory.percent));
@@ -78,6 +79,8 @@ function render(history) {
     history.map((r) => r.disk.write_mbps)
   );
   updateChart(charts.battery, history.map((r) => r.battery?.percent ?? null));
+
+  checkAlerts(history);
 }
 
 let accessKey = localStorage.getItem("pulsedeckKey") || "";

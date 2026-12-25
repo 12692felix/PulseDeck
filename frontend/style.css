@@ -7,7 +7,7 @@ body {
   padding: 1rem;
 }
 
-header, main, .banner { max-width: 900px; margin: 0 auto 1rem; }
+header, main, .banner, .alerts, .settings { max-width: 900px; margin: 0 auto 1rem; }
 
 header {
   display: flex;
@@ -59,3 +59,21 @@ h2 { font-size: 0.9rem; color: #9aa4bd; text-transform: uppercase; }
 .badge[hidden], .banner[hidden] { display: none; }
 
 body.stale main { opacity: 0.45; }
+
+.alert {
+  display: block;
+  width: 100%;
+  margin-bottom: 0.5rem;
+  padding: 0.75rem;
+  border: 0;
+  border-radius: 10px;
+  background: #ffb454;
+  color: #0f1420;
+  font: inherit;
+  text-align: left;
+}
+
+.settings { background: #1a2133; border-radius: 14px; padding: 1rem; }
+.settings label { display: flex; justify-content: space-between; gap: 1rem; margin-top: 0.75rem; }
+.settings input { width: 5rem; font: inherit; }
+.settings button { margin-top: 1rem; padding: 0.5rem 1rem; font: inherit; }
