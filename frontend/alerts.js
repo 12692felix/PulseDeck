@@ -15,6 +15,14 @@ function loadLimits() {
 
 const limits = loadLimits();
 
+// Names the heaviest app, using the list that processes.js has loaded
+function topApp(type) {
+  const app = typeof processData !== "undefined" && processData?.[type]?.[0];
+  if (!app) return "";
+  const amount = type === "cpu" ? `${app.cpu}%` : `${app.memory_mb} MB`;
+  return `. Top app: ${app.name} (${amount})`;
+}
+
 function showAlert(message) {
   const item = document.createElement("button");
   item.className = "alert";
@@ -40,10 +48,10 @@ function checkAlerts(history) {
     fire("battery", `Battery low: ${battery.percent}%`);
   }
   if (full && recent.every((r) => r.cpu >= limits.cpu)) {
-    fire("cpu", `CPU at or above ${limits.cpu}% for 30 seconds`);
+    fire("cpu", `CPU at or above ${limits.cpu}% for 30 seconds${topApp("cpu")}`);
   }
   if (full && recent.every((r) => r.memory.percent >= limits.memory)) {
-    fire("memory", `Memory at or above ${limits.memory}% for 30 seconds`);
+    fire("memory", `Memory at or above ${limits.memory}% for 30 seconds${topApp("memory")}`);
   }
 }
 
@@ -63,4 +71,6 @@ for (const name of Object.keys(ALERT_DEFAULTS)) {
   });
 }
 
-byId("test-alert").addEventListener("click", () => showAlert("Test alert"));
+byId("test-alert").addEventListener("click", () =>
+  showAlert(`Test alert${topApp("cpu")}`)
+);
