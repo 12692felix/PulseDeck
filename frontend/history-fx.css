@@ -1,0 +1,34 @@
+body::before {
+  content: "";
+  position: fixed;
+  inset: -20%;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 25% 30%, rgba(30, 190, 160, 0.16), transparent 45%),
+    radial-gradient(circle at 75% 65%, rgba(70, 120, 255, 0.16), transparent 45%);
+  animation: drift 24s ease-in-out infinite alternate;
+}
+body[data-motion="off"]::before { animation: none; }
+@keyframes drift { to { transform: translate(8%, -6%) scale(1.1); } }
+
+.card { background: rgba(26, 33, 51, 0.88); }
+.chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.4rem 0; }
+.chips span { padding: 0.15rem 0.6rem; border-radius: 999px; background: #0f1420; font-size: 0.8rem; }
+
+.replay {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  max-width: 900px;
+  margin: 0 auto 1rem;
+  padding: 0.75rem;
+  border-radius: 14px;
+  background: #1a2133;
+}
+.replay button { padding: 0.5rem 1rem; border: 0; border-radius: 999px; background: #4da3ff; color: #0f1420; font: inherit; }
+.replay input { flex: 1; min-width: 120px; }
+#readout { width: 100%; font-size: 0.9rem; color: #9aa4bd; }
