@@ -4,6 +4,7 @@ Your laptop's vital signs on your phone. PulseDeck is a lightweight system monit
 
 ![PulseDeck dashboard](docs/screenshot.png)
 
+
 ## Features
 
 - **Live charts** for CPU, memory, disk and battery, updated every 2 seconds
