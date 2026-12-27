@@ -3,6 +3,8 @@
 Your laptop's vital signs on your phone. PulseDeck is a lightweight system monitor for Windows that serves a live dashboard over your home Wi-Fi.
 
 ![PulseDeck dashboard](docs/screenshot.png)
+![Uploading image.png…]()
+
 
 ## Features
 
