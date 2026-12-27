@@ -1,0 +1,34 @@
+#fx-bg { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; }
+
+.card {
+  position: relative;
+  background: rgba(26, 33, 51, 0.86);
+  animation: rise 0.6s ease-out both;
+  transition: box-shadow 0.4s, border-color 0.4s;
+}
+.card:nth-child(2) { animation-delay: 0.08s; }
+.card:nth-child(3) { animation-delay: 0.16s; }
+.card:nth-child(4) { animation-delay: 0.24s; }
+.card:nth-child(5) { animation-delay: 0.32s; }
+.card:nth-child(6) { animation-delay: 0.4s; }
+
+.fx { position: absolute; top: 0.6rem; right: 0.6rem; width: 96px; height: 72px; pointer-events: none; }
+.value { display: inline-block; font-variant-numeric: tabular-nums; }
+.value + .detail { display: block; }
+
+.card[data-fx="charging"] { box-shadow: 0 0 20px rgba(77, 225, 255, 0.35); }
+.card[data-fx="full"] { box-shadow: 0 0 24px rgba(61, 220, 151, 0.45); }
+.card[data-fx="low"] { box-shadow: 0 0 20px rgba(255, 159, 67, 0.45); }
+.card[data-fx="critical"] { box-shadow: 0 0 28px rgba(255, 77, 94, 0.7); border-color: #ff4d5e; }
+
+.card.shake .value, .card.shake .fx { animation: shake 1.2s infinite; }
+body.stale main { filter: grayscale(1); }
+body[data-motion="off"] .card { animation: none; }
+#previews button { margin-top: 0.5rem; }
+
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } }
+@keyframes shake {
+  0%, 70%, 100% { transform: translateX(0); }
+  75%, 85% { transform: translateX(-4px); }
+  80%, 90% { transform: translateX(4px); }
+}
