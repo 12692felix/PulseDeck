@@ -1,0 +1,26 @@
+.processes { grid-column: 1 / -1; }
+.sort { display: flex; gap: 0.5rem; margin: 0.75rem 0; }
+.sort button {
+  padding: 0.4rem 1rem;
+  border: 0;
+  border-radius: 999px;
+  background: #0f1420;
+  color: #e6e9f0;
+  font: inherit;
+}
+.sort button.active { background: #4da3ff; color: #0f1420; }
+#process-list { list-style: none; }
+#process-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.4rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #2a3a66 var(--share), #141a2a var(--share));
+}
+#process-list span:first-child {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}

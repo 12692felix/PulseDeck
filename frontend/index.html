@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>PulseDeck</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="processes.css">
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="icon-192.png">
   <meta name="theme-color" content="#0f1420">
@@ -47,6 +48,15 @@
       <p class="detail" id="battery-detail">--</p>
       <div class="chart"><canvas id="battery-chart"></canvas></div>
     </section>
+
+    <section class="card processes">
+      <h2>Top processes</h2>
+      <div class="sort">
+        <button data-sort="cpu">CPU</button>
+        <button data-sort="memory">Memory</button>
+      </div>
+      <ol id="process-list"><li>Loading…</li></ol>
+    </section>
   </main>
 
   <details class="settings">
@@ -60,5 +70,6 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="alerts.js"></script>
   <script src="app.js"></script>
+  <script src="processes.js"></script>
 </body>
 </html>

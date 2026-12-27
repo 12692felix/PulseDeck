@@ -8,6 +8,7 @@ from fastapi.staticfiles import StaticFiles
 
 from backend.charts import get_points
 from backend.collector import INTERVAL, Collector
+from backend.processes import ProcessSampler
 
 ROOT = Path(__file__).resolve().parent.parent
 FRONTEND_DIR = ROOT / "frontend"
@@ -26,6 +27,7 @@ def load_key():
 
 ACCESS_KEY = load_key()
 collector = Collector()
+sampler = ProcessSampler()
 
 
 def check_key(key):
@@ -36,8 +38,10 @@ def check_key(key):
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     collector.start()
+    sampler.start()
     print(f"\nPulseDeck access key: {ACCESS_KEY}\n")
     yield
+    sampler.stop()
     collector.stop()
 
 
@@ -60,6 +64,13 @@ def stats(response: Response, x_access_key: str = Header(default="")):
     check_key(x_access_key)
     response.headers["Cache-Control"] = "no-store"
     return {"interval": INTERVAL, "history": collector.history()}
+
+
+@app.get("/api/processes")
+def processes(response: Response, x_access_key: str = Header(default="")):
+    check_key(x_access_key)
+    response.headers["Cache-Control"] = "no-store"
+    return sampler.latest()
 
 
 @app.get("/api/history")
